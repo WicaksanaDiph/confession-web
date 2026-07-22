@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <!-- ============================================================
+       CONFESSION SITE — index.html
+       Deployable on GitHub Pages (zero build step)
+       ============================================================ -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ---- SEO ---- -->
+  <title>Website yang aku bikin ituloh wkwkwk</title>
+  <meta name="description"
+    content="A very important question that deserves a very important answer. Please read carefully before clicking anything." />
+
+  <!-- ============================================================
+       CDN: Google Fonts — Poppins 400 / 600 / 700
+       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ============================================================
+       CDN: Bootstrap 5
+       ============================================================ -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!-- ============================================================
+       Custom Stylesheet
+       ============================================================ -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       SPLASH SCREEN / ENTER GATE
+       Requires the user to click to enter the site, solving 
+       browser autoplay restrictions elegantly.
+       ============================================================ -->
+  <div id="splash-screen">
+    <div class="splash-content">
+      <div id="splash-spinner" class="spinner-border" role="status">
+        <span class="sr-only"></span>
+      </div>
+      <h2 id="splash-text">Memuat...</h2>
+      <button id="splash-btn" class="btn btn-danger rounded-pill px-4 py-2 d-none shadow-sm">Buka Pesan ‼️</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BACKGROUND PARTICLE CANVAS
+       Falling hearts / dots effect (see assets/js/script.js → initParticles)
+       ============================================================ -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============================================================
+       CONFETTI CANVAS (shown on YES click)
+       ============================================================ -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+
+  <!-- ============================================================
+       SECTION 1 — HERO
+       ============================================================ -->
+  <section id="hero" aria-label="Confession Hero">
+
+    <!-- Main content (replaced on YES click) -->
+    <div id="hero-content">
+
+      <!-- ---- MAIN QUESTION HEADING ---- -->
+      <h1>Will you be my girlfriend?</h1>
+
+      <!-- ---- SUBTITLE ---- -->
+      <p class="subtitle">Tenang, tombol satu ini tidak akan kabur.</p>
+
+      <!-- ---- BUTTON ROW ---- -->
+      <div class="btn-row">
+
+        <!-- YES button: pulse animation, triggers confetti + success message -->
+        <button id="btn-yes" type="button" aria-label="Yes, I will be your girlfriend">
+          YES ❤️
+        </button>
+
+        <!-- NO button: runs away on hover/touch (see script.js → moveNoButton) -->
+        <button id="btn-no" type="button" aria-label="No">
+          NO
+        </button>
+
+      </div><!-- /.btn-row -->
+
+    </div><!-- /#hero-content -->
+
+    <!-- ============================================================
+         SUCCESS MESSAGE (hidden by default, shown after YES click)
+         ============================================================ -->
+    <div id="success-message" role="alert" aria-live="polite">
+      <span class="heart-big" aria-hidden="true">❤️</span>
+      <h2>I knew it!</h2>
+      <p>See you on our next date &lt;3</p>
+    </div>
+
+    <!-- ============================================================
+         SCROLL HINT (bouncing arrow, CSS keyframe)
+         ============================================================ -->
+    <div id="scroll-hint" aria-hidden="true">
+      👇 Still not convinced? Scroll down.
+    </div>
+
+  </section><!-- /#hero -->
+
+
+  <!-- ============================================================
+       SECTION 2 — 5 REASONS YOU SHOULD DATE ME
+       ============================================================ -->
+  <section id="reasons" aria-label="5 Reasons">
+    <div class="container">
+
+      <!-- Section heading -->
+      <h2 class="section-title">5 Reasons you should date me:</h2>
+
+      <!-- ===========================================================
+           REASON 1 — odd: image LEFT, text RIGHT
+           =========================================================== -->
+      <div class="reason-block" data-reason="1">
+
+        <!-- IMAGE LEFT -->
+        <div class="reason-img-wrap">
+          <img src="assets/images/reason-1.jpg" alt="Reason 1 photo" />
+        </div>
+
+        <!-- TEXT RIGHT -->
+        <div class="reason-text">
+          <div class="reason-number">Reason 01</div>
+          <!-- HEADING -->
+          <h3>I Will Love You</h3>
+          <!-- DESCRIPTION -->
+          <p>I'm 100% in love with you, and will ALWAYS choose you everyday 🫠
+            <br> not just when it's convenient, but most especially when it's not 😌
+          </p>
+        </div>
+
+      </div><!-- /#reason-1 -->
+
+
+      <!-- ===========================================================
+           REASON 2 — even: image RIGHT, text LEFT (.reverse) [square photo]
+           =========================================================== -->
+      <div class="reason-block reverse" data-reason="2">
+
+        <!-- IMAGE RIGHT (rendered after text due to flex-row-reverse) -->
+        <div class="reason-img-wrap">
+          <!--
+            PLACE IMAGE HERE
+            Replace the placeholder below with your actual image:
+            <img src="assets/images/reason-X.jpg" alt="Reason 2 photo" />
+          -->
+          <img src="assets/images/reason-2.png" alt="Reason 2 photo" />
+        </div>
+
+        <!-- TEXT LEFT -->
+        <div class="reason-text">
+          <div class="reason-number">Reason 02</div>
+          <!-- HEADING -->
+          <h3>You'll get a clingy boyfriend 😋</h3>
+          <!-- DESCRIPTION -->
+          <p>I love being around you, so I might want to stick close to you a lot! 😛 <br> But don't worry, I know how
+            to behave and give you space when you need it.</p>
+        </div>
+
+      </div><!-- /#reason-2 -->
+
+
+      <!-- ===========================================================
+           REASON 3 — odd: image LEFT, text RIGHT
+           =========================================================== -->
+      <div class="reason-block" data-reason="3">
+
+        <!-- IMAGE LEFT -->
+        <div class="reason-img-wrap">
+          <img src="assets/images/reason-2.gif" alt="Reason 3 photo" />
+        </div>
+
+        <!-- TEXT RIGHT -->
+        <div class="reason-text">
+          <div class="reason-number">Reason 03</div>
+          <!-- HEADING -->
+          <h3>I don't cheat ☝️</h3>
+          <!-- DESCRIPTION -->
+          <p>Cheating is bad, it's a big no no ☝️ <br> and I'm too loyal to do that 🙂‍↔️</p>
+        </div>
+
+      </div><!-- /#reason-3 -->
+
+
+      <!-- ===========================================================
+           REASON 4 — even: image RIGHT, text LEFT (.reverse)
+           =========================================================== -->
+      <div class="reason-block reverse" data-reason="4">
+
+        <!-- IMAGE RIGHT -->
+        <div class="reason-img-wrap">
+          <img src="assets/images/reason-4.jpg" alt="Reason 4 photo" />
+        </div>
+
+        <!-- TEXT LEFT -->
+        <div class="reason-text">
+          <div class="reason-number">Reason 04</div>
+          <!-- HEADING -->
+          <h3>You Can ALWAYS Rely On Me</h3>
+          <!-- DESCRIPTION -->
+          <p>Akan aku katakan lagi dan lagi ✨
+            <br> Kamu ngga merepotkan 😠
+            <br> I'm happy to do it 💯
+            <br> So NEVER hesitate to rely on me 😌
+          </p>
+        </div>
+
+      </div><!-- /#reason-4 -->
+
+
+      <!-- ===========================================================
+           REASON 5 — odd: image LEFT, text RIGHT
+           =========================================================== -->
+      <div class="reason-block" data-reason="5">
+
+        <!-- IMAGE LEFT -->
+        <div class="reason-img-wrap">
+          <!--
+            PLACE IMAGE HERE
+            Replace the placeholder below with your actual image:
+            <img src="assets/images/reason-5.jpg" alt="Reason 5 photo" />
+          -->
+          <img src="assets/images/reason-5.jpg" alt="Reason 5 photo" />
+        </div>
+
+        <!-- TEXT RIGHT -->
+        <div class="reason-text">
+          <div class="reason-number">Reason 05</div>
+          <!-- HEADING -->
+          <h3>I communicate.</h3>
+          <!-- DESCRIPTION -->
+          <p>Ghosting is bad.<br>
+            I won't suddenly disappear or make you question where we stand. If there’s ever anything on your mind,
+            sekecil apapun itu, just share it with me. I promise I will always listen, and we’ll figure things out
+            together. Your feelings are safe with me. 😌</p>
+        </div>
+
+      </div><!-- /#reason-5 -->
+
+
+      <!-- ===========================================================
+           FROM THE HEART — centered, no image, pure words
+           =========================================================== -->
+      <div class="heart-rant" id="heart-rant">
+
+        <!-- decorative quote mark -->
+        <div class="heart-rant__quote-mark" aria-hidden="true">"</div>
+
+        <p class="heart-rant__label">From the bottom of my heart</p>
+
+        <h3 class="heart-rant__heading">There's just something special about you.</h3>
+
+        <div class="heart-rant__body">
+          <p style="text-align: center;">
+            Being around you feels like coming home after a long day. The way you exist makes everything else seem a
+            little less heavy. I don't know exactly what it is, but even silence feels full and comfortable when it's
+            with you. You make ordinary moments feel like they matter so much. If comfort had a face, it would
+            definitely look like yours.
+          </p>
+        </div>
+
+      </div><!-- /#heart-rant -->
+
+    </div><!-- /.container -->
+  </section><!-- /#reasons -->
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <!-- ============================================================
+       BGM — Background Music Player
+       YouTube video: https://www.youtube.com/watch?v=IE1oYpEIKbA
+       Hidden iframe, controlled via YouTube IFrame API.
+       User must click the button once to start (browser autoplay policy).
+       ============================================================ -->
+
+  <!-- Hidden YouTube player container -->
+  <div id="yt-player-wrap" style="position:fixed;bottom:-9999px;left:-9999px;width:1px;height:1px;overflow:hidden;"
+    aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- Floating music toggle button -->
+  <button id="bgm-btn" title="Toggle background music" aria-label="Toggle background music">
+    <span id="bgm-icon">🎵</span>
+  </button>
+
+
+  <footer>
+    <p>Made with ❤️ </p>
+  </footer>
+
+
+  <!-- ============================================================
+       CDN: Bootstrap 5 JS Bundle (includes Popper)
+       ============================================================ -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmA3Lq6ZVi/J30GKNlTmz6rHHYT" crossorigin="anonymous"></script>
+
+  <!-- ============================================================
+       CDN: jQuery 3.7
+       ============================================================ -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+  <!-- ============================================================
+       Custom Script
+       ============================================================ -->
+  <script src="assets/js/script.js"></script>
+
+  <!-- ============================================================
+       YouTube IFrame API — loaded async, required for BGM control
+       ============================================================ -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    /* ============================================================
+       BGM — YouTube IFrame API integration
+       Video ID : IE1oYpEIKbA
+       Start at : 1:10 (70 seconds)
+       ============================================================ */
+    var ytPlayer;
+    var bgmReady = false;
+    var bgmPlaying = false;
+
+    // Called automatically by the YouTube IFrame API when it's loaded
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('yt-player', {
+        height: '1',
+        width: '1',
+        videoId: 'IE1oYpEIKbA',
+        playerVars: {
+          autoplay: 0,
+          loop: 1,
+          playlist: 'IE1oYpEIKbA', // required for loop to work
+          start: 70,            // start at 1:10
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          iv_load_policy: 3,             // hide annotations
+          modestbranding: 1,
+        },
+        events: {
+          onReady: function (e) {
+            bgmReady = true;
+            e.target.setVolume(40); // comfortable background volume
+
+            // Player is ready! Show the enter button
+            $('#splash-spinner').addClass('d-none');
+            $('#splash-text').text('Ada pesan untukmu!');
+            $('#splash-btn').removeClass('d-none');
+          },
+          onStateChange: function (e) {
+            if (e.data === YT.PlayerState.PLAYING) {
+              bgmPlaying = true;
+              $('#bgm-btn').addClass('bgm-on');
+              $('#bgm-icon').text('⏸');
+            } else if (e.data === YT.PlayerState.PAUSED ||
+              e.data === YT.PlayerState.ENDED) {
+              bgmPlaying = false;
+              $('#bgm-btn').removeClass('bgm-on');
+              $('#bgm-icon').text('🎵');
+            }
+          }
+        }
+      });
+    }
+
+    // Fallback: If YouTube API takes too long to load (e.g. adblocker)
+    // we still let the user enter after 4 seconds
+    setTimeout(function () {
+      if (!bgmReady && !$('#splash-screen').hasClass('hidden')) {
+        $('#splash-spinner').addClass('d-none');
+        $('#splash-text').text('Ada pesan untukmu!');
+        $('#splash-btn').removeClass('d-none');
+      }
+    }, 4000);
+
+    // Splash screen "Buka Pesan" click
+    $(document).on('click', '#splash-btn', function () {
+      // 1. Hide splash screen
+      $('#splash-screen').addClass('hidden');
+
+      // 2. Prevent scrolling down before they even start
+      window.scrollTo(0, 0);
+
+      // 3. Play music if ready
+      if (bgmReady) {
+        ytPlayer.playVideo();
+      }
+    });
+
+    // Toggle play / pause on floating button click
+    $(document).on('click', '#bgm-btn', function () {
+      if (!bgmReady) return;
+      if (bgmPlaying) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
+      }
+    });
+  </script>
+
+
+</body>
+
+</html>

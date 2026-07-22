@@ -1,0 +1,561 @@
+/* ============================================================
+   CONFESSION SITE — style.css
+   Designer: You know who 😉
+   ============================================================ */
+
+/* ---------- Google Font is loaded via CDN in HTML ---------- */
+
+/* ========================
+   CSS CUSTOM PROPERTIES
+   ======================== */
+:root {
+  --bg-start:   #FFE8DC;   /* soft peach */
+  --bg-end:     #FFFFFF;   /* white       */
+  --accent:     #1A1A1A;   /* near-black  */
+  --accent-rgb: 26, 26, 26;
+  --text-muted: #6c757d;
+  --card-bg:    rgba(255, 255, 255, 0.75);
+  --radius-lg:  1.25rem;
+  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --transition-smooth: all 0.2s ease;
+}
+
+/* ========================
+   RESET / BASE
+   ======================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(160deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  background-attachment: fixed;
+  color: var(--accent);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ========================
+   SPLASH SCREEN
+   ======================== */
+#splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-start);
+  z-index: 10000; /* above everything */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#splash-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.splash-content {
+  text-align: center;
+  animation: fadeIn 1s ease forwards;
+}
+
+#splash-text {
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+/* ========================
+   FLOATING PARTICLE CANVAS
+   (falling hearts/petals bg)
+   ======================== */
+#particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;  /* clicks pass through */
+  z-index: 0;
+}
+
+/* ========================
+   HERO SECTION
+   ======================== */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1rem 6rem;   /* bottom padding for scroll hint */
+  z-index: 1;
+}
+
+/* Hero content wrapper */
+#hero-content {
+  max-width: 600px;
+  width: 100%;
+}
+
+/* Main heading */
+#hero h1 {
+  font-size: clamp(2.4rem, 8vw, 5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+/* Subtitle */
+#hero .subtitle {
+  font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+/* ---- YES button ---- */
+#btn-yes {
+  background-color: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  padding: 0.85rem 2.8rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  animation: pulse 2.2s ease-in-out infinite;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+  z-index: 2;
+}
+
+#btn-yes:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.35);
+  animation-play-state: paused; /* stop pulse on hover so it feels intentional */
+}
+
+/* Continuous pulse keyframe */
+@keyframes pulse {
+  0%   { transform: scale(1);    box-shadow: 0 0 0 0   rgba(var(--accent-rgb), 0.25); }
+  50%  { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(var(--accent-rgb), 0);   }
+  100% { transform: scale(1);    box-shadow: 0 0 0 0   rgba(var(--accent-rgb), 0);    }
+}
+
+/* ---- NO button ---- */
+#btn-no {
+  background-color: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 50px;
+  padding: 0.75rem 2.2rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-left: 1rem;
+  transition: var(--transition-smooth);
+  /* position:absolute is set dynamically by JS when it starts running */
+}
+
+#btn-no:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* When JS makes it a floating runaway button */
+#btn-no.runaway {
+  position: fixed;
+  z-index: 9999;
+  transition: top 0.2s ease, left 0.2s ease;
+  margin-left: 0;
+}
+
+/* ---- Button row ---- */
+.btn-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ========================
+   SUCCESS STATE (after YES)
+   ======================== */
+#success-message {
+  display: none; /* shown by JS */
+  max-width: 500px;
+  text-align: center;
+}
+
+#success-message h2 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+#success-message p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+/* Heart icon animate */
+.heart-big {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 1rem;
+  animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1);    }
+  14%       { transform: scale(1.25); }
+  28%       { transform: scale(1);    }
+  42%       { transform: scale(1.2);  }
+  70%       { transform: scale(1);    }
+}
+
+/* ========================
+   SCROLL BOUNCE HINT
+   ======================== */
+#scroll-hint {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  animation: bounce-y 2s ease-in-out infinite;
+  white-space: nowrap;
+  user-select: none;
+}
+
+@keyframes bounce-y {
+  0%, 100% { transform: translateX(-50%) translateY(0);    }
+  50%       { transform: translateX(-50%) translateY(-10px); }
+}
+
+/* ========================
+   SECTION 2 — REASONS
+   ======================== */
+#reasons {
+  position: relative;
+  z-index: 1;
+  padding: 5rem 0 4rem;
+}
+
+#reasons .section-title {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 3.5rem;
+  color: var(--accent);
+}
+
+/* Individual reason block (zigzag row) */
+.reason-block {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  margin-bottom: 4rem;
+  padding: 2rem 1.5rem;
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  /* ---- Scroll fade-in initial state ---- */
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Visible state added by IntersectionObserver */
+.reason-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Even rows: reverse direction (text left, image right) */
+.reason-block.reverse {
+  flex-direction: row-reverse;
+}
+
+/* ---- Image side ---- */
+.reason-img-wrap {
+  flex: 0 0 45%;
+  max-width: 45%;
+}
+
+.reason-img-wrap img {
+  width: 100%;
+  height: auto;   /* natural aspect ratio — no cropping, no fixed height */
+  border-radius: calc(var(--radius-lg) - 4px);
+  display: block;
+}
+
+/* Placeholder style (shown when real img not yet loaded) */
+.reason-img-wrap .img-placeholder {
+  width: 100%;
+  min-height: 200px;       /* enough to be visible, no fixed cap */
+  height: auto;
+  border-radius: calc(var(--radius-lg) - 4px);
+  background-color: #f5f0ee;
+  border: 2px dashed #c9b8b0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a89590;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* ---- Reason 3 — square photo override ---- */
+[data-reason="3"] .reason-img-wrap img,
+[data-reason="3"] .reason-img-wrap .img-placeholder {
+  height: auto;          /* override the fixed 280px */
+  aspect-ratio: 1 / 1;  /* force perfect square */
+}
+
+/* ---- Text side ---- */
+.reason-text {
+  flex: 1;
+  padding: 0.5rem 0;
+}
+
+.reason-number {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #c9a89e;
+  margin-bottom: 0.4rem;
+}
+
+.reason-text h3 {
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+  line-height: 1.2;
+}
+
+.reason-text p {
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ========================
+   RESPONSIVE — MOBILE
+   (stack vertically, image on top)
+   ======================== */
+@media (max-width: 767.98px) {
+  .reason-block,
+  .reason-block.reverse {
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem 1rem;
+  }
+
+  .reason-img-wrap {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  /* Images are already height:auto — no mobile override needed */
+
+  /* Keep reason 3 square on mobile too */
+  [data-reason="3"] .reason-img-wrap img,
+  [data-reason="3"] .reason-img-wrap .img-placeholder {
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  #btn-no {
+    margin-left: 0;
+  }
+}
+
+/* ========================
+   CONFETTI CANVAS
+   (layered on top during success)
+   ======================== */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9998;
+  display: none;
+}
+
+/* ========================
+   BGM FLOATING BUTTON
+   ======================== */
+#bgm-btn {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9997;
+
+  /* Glassmorphism pill */
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(26, 26, 26, 0.12);
+  border-radius: 50px;
+  padding: 0.6rem 1.1rem;
+
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+}
+
+#bgm-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.15);
+}
+
+/* Playing state: subtle warm glow + slow pulse */
+#bgm-btn.bgm-on {
+  background: rgba(255, 220, 200, 0.85);
+  border-color: rgba(200, 100, 80, 0.25);
+  animation: bgm-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes bgm-pulse {
+  0%, 100% { box-shadow: 0 4px 16px rgba(200, 100, 80, 0.15); }
+  50%       { box-shadow: 0 4px 24px rgba(200, 100, 80, 0.40); }
+}
+
+/* ========================
+   FOOTER
+   ======================== */
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 0.8rem;
+  color: #b0a0a0;
+  border-top: 1px solid rgba(0,0,0,0.04);
+}
+
+/* ========================
+   FROM THE HEART — rant block
+   ======================== */
+.heart-rant {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto 5rem;
+  padding: 3.5rem 3rem 3rem;
+  text-align: center;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  /* scroll fade-in */
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.heart-rant.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Big decorative opening quote */
+.heart-rant__quote-mark {
+  font-family: Georgia, serif;
+  font-size: 6rem;
+  line-height: 0.6;
+  color: #e8c4bc;
+  margin-bottom: 1.25rem;
+  user-select: none;
+}
+
+/* Small label above heading */
+.heart-rant__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c9a89e;
+  margin-bottom: 0.75rem;
+}
+
+/* Main heading */
+.heart-rant__heading {
+  font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.35;
+  margin-bottom: 1.75rem;
+}
+
+/* Body paragraphs */
+.heart-rant__body {
+  text-align: left;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.heart-rant__body p {
+  font-size: clamp(0.9rem, 1.6vw, 1rem);
+  color: var(--text-muted);
+  line-height: 1.85;
+  margin-bottom: 1rem;
+}
+
+.heart-rant__body p:last-child {
+  margin-bottom: 0;
+}
+
+.heart-rant__body em {
+  font-style: italic;
+  color: #b08070;
+}
+
+/* Mobile tweak */
+@media (max-width: 767.98px) {
+  .heart-rant {
+    padding: 2.5rem 1.5rem 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .heart-rant__quote-mark {
+    font-size: 4.5rem;
+  }
+}
